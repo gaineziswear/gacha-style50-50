@@ -18,6 +18,11 @@ docker compose up --build
 - Frontend: http://localhost:5173
 - Backend API: http://localhost:3000
 
+## Cloud Deployment (Render)
+The Render Blueprint in `render.yaml` deploys the frontend and API together with managed PostgreSQL and Redis. The web service and managed data services use paid Render plans; review Render's current pricing before applying the Blueprint. Render generates the JWT secret automatically, and the app initializes its schema and seed data on startup.
+
+To deploy, commit and push this configuration, then create a Blueprint in the Render dashboard and connect this repository. After Render completes the deployment, use the `gacha-app` service URL for the web app. Keep production credentials in Render's environment settings; do not put them in the repository.
+
 ## Local Development (Without Docker)
 1. Start PostgreSQL and Redis, then run `db/schema.sql` and `db/seed.sql`.
 2. Backend:

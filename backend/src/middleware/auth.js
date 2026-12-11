@@ -1,6 +1,12 @@
 const jwt = require('jsonwebtoken');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'dev_fallback_secret_change_me';
+const JWT_SECRET = process.env.JWT_SECRET || (
+  process.env.NODE_ENV === 'production' ? null : 'dev_fallback_secret_change_me'
+);
+
+if (!JWT_SECRET) {
+  throw new Error('JWT_SECRET must be set in production');
+}
 
 function signToken(user) {
   return jwt.sign({ userId: user.id, username: user.username }, JWT_SECRET, {
