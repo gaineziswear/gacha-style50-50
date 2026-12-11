@@ -1,0 +1,59 @@
+.pull-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 10, 20, 0.88);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  color: #fff;
+}
+.card-flip {
+  width: 160px;
+  height: 240px;
+  perspective: 1000px;
+  margin-bottom: 18px;
+}
+.card-inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+  position: relative;
+}
+.card-flip.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+.card-front, .card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+.card-front {
+  background: linear-gradient(135deg, #1f2937, #111827);
+  border: 2px solid #4b5563;
+}
+.card-back {
+  transform: rotateY(180deg);
+  color: #111827;
+}
+.rarity-back-5 {
+  background: linear-gradient(135deg, #fde047, #f59e0b);
+  box-shadow: 0 0 40px 14px rgba(250, 204, 21, 0.75);
+}
+.rarity-back-4 {
+  background: linear-gradient(135deg, #c084fc, #7e22ce);
+  color: #fff;
+  box-shadow: 0 0 30px 10px rgba(192, 132, 252, 0.65);
+}
+.rarity-back-3 {
+  background: linear-gradient(135deg, #60a5fa, #2563eb);
+  color: #fff;
+}
